@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哲学書を読んで | 哲学ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --main:#afaffa;
+  --main-deep:#6b6bd6;
+  --main-pale:#ececff;
+  --paper:#fbfbff;
+  --ink:#26264d;
+  --ink-soft:#55557f;
+  --line:#c9c9f5;
+  --marker:#fff3a8;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--sans);color:var(--ink);line-height:1.9;
+  background:var(--main);
+  background-image:radial-gradient(rgba(255,255,255,.35) 1.2px,transparent 1.2px);
+  background-size:22px 22px;
+}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+header{background:var(--ink);color:#fff}
+.bar{max-width:960px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.25rem;text-decoration:none;letter-spacing:.08em}
+nav ul{list-style:none;display:flex;gap:6px;flex-wrap:wrap}
+nav a{display:block;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.92rem}
+nav a:hover{background:var(--main);color:var(--ink)}
+nav a[aria-current="page"]{background:var(--main);color:var(--ink);font-weight:700}
+
+main{max-width:960px;margin:0 auto;padding:36px 20px 56px}
+.crumb{font-size:.85rem;margin-bottom:12px}
+.crumb a{text-underline-offset:3px}
+h1{font-family:var(--serif);font-size:1.7rem;display:inline-block;background:var(--ink);color:#fff;padding:2px 20px;border-radius:4px;letter-spacing:.08em}
+.lead{margin-top:10px;font-size:.95rem}
+
+/* reading log table */
+.wrap{margin-top:28px;background:var(--paper);border-radius:6px;box-shadow:0 0 0 1px var(--line),6px 6px 0 var(--main-deep);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+caption{position:absolute;left:-9999px}
+thead th{background:var(--ink);color:#fff;font-family:var(--serif);font-weight:700;text-align:left;padding:10px 16px;letter-spacing:.06em;font-size:.95rem}
+tbody td{padding:16px;vertical-align:top;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--main-pale)}
+.book{font-family:var(--serif);font-weight:700;font-size:1.05rem;line-height:1.5}
+.year{white-space:nowrap}
+.note{min-width:0;overflow-wrap:anywhere}
+.note mark{background:linear-gradient(transparent 60%,var(--marker) 60%);color:inherit}
+th.c-book{width:24%} th.c-author{width:16%} th.c-year{width:12%}
+
+.foot{margin-top:24px;display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+.foot a{text-underline-offset:4px}
+.foot a:hover{color:var(--ink-soft)}
+
+footer{background:var(--ink);color:#d6d6ff;text-align:center;padding:26px 20px;font-size:.88rem}
+footer a{color:#fff}
+
+/* mobile: each row becomes a card */
+@media (max-width:700px){
+  thead{position:absolute;left:-9999px}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{padding:14px 0;border-bottom:3px solid var(--main)}
+  tbody tr:last-child{border-bottom:0}
+  tbody td{border:0;padding:3px 18px}
+  tbody td::before{content:attr(data-label);display:block;font-size:.75rem;font-weight:700;color:var(--main-deep);letter-spacing:.08em}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">哲学ノート</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="column.html" aria-current="page">コラム</a></li>
+        <li><a href="about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="column.html">← コラムに戻る</a></p>
+  <h1>哲学書を読んで</h1>
+  <p class="lead">読んだ哲学書を、書籍・著者・出版年・感想の順に記録しています。</p>
+
+  <div class="wrap">
+    <table>
+      <caption>読んだ哲学書の一覧</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="c-book">書籍</th>
+          <th scope="col" class="c-author">著者</th>
+          <th scope="col" class="c-year">出版年</th>
+          <th scope="col">感想</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 新しい本は、下の<tr>をコピーして一番上に追加してね -->
+        <tr>
+          <td data-label="書籍" class="book">（書籍名が入ります）</td>
+          <td data-label="著者">（著者名）</td>
+          <td data-label="出版年" class="year">（出版年）</td>
+          <td data-label="感想" class="note">（ここに感想が入ります。<mark>印象に残ったところ</mark>や、わからなかったところを書く場所です。）</td>
+        </tr>
+        <tr>
+          <td data-label="書籍" class="book">（書籍名が入ります）</td>
+          <td data-label="著者">（著者名）</td>
+          <td data-label="出版年" class="year">（出版年）</td>
+          <td data-label="感想" class="note">（ここに感想が入ります。）</td>
+        </tr>
+        <tr>
+          <td data-label="書籍" class="book">（書籍名が入ります）</td>
+          <td data-label="著者">（著者名）</td>
+          <td data-label="出版年" class="year">（出版年）</td>
+          <td data-label="感想" class="note">（ここに感想が入ります。長めに書いても大丈夫です。）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="foot"><a href="column.html">← コラムに戻る</a><a href="index.html">ホームへ</a></p>
+</main>
+
+<footer>
+  <p>© 哲学ノート ／ <a href="about.html">このサイトについて</a></p>
+</footer>
+
+</body>
+</html>
